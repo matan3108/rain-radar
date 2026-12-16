@@ -418,6 +418,7 @@ button:focus-visible, input[type=range]:focus-visible, summary:focus-visible, .t
       תחזית: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> ·
       מפה: © Esri, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.
       האפליקציה מתעדכנת לבד כל 5 דקות, וגם בכל פעם שפותחים אותה.
+      <span id="appVersion" hidden></span>
     </p>
   </section>
 </main>
@@ -493,12 +494,12 @@ button:focus-visible, input[type=range]:focus-visible, summary:focus-visible, .t
     ["מערכת גשם / חזית", "קבוצה גדולה של עננים שזזה יחד ומביאה גשם לכמה שעות או ימים.", "בחורף בישראל היא מגיעה בדרך כלל מהים התיכון, ממערב."],
     ["מערב ומזרח", "מערב הוא הצד של הים, שמאל במפה. השמש שוקעת במערב. מזרח הוא הצד של המדבר וירדן, ימין במפה. השמש זורחת במזרח.", ""],
     ["זמן אמת (לייב)", "הנתונים מתעדכנים לבד כל כמה דקות, בלי ללחוץ על כלום.", "הנקודה הירוקה למעלה אומרת שהכל מחובר."],
-    ["זום (הגדלה)", "להתקרב או להתרחק במפה: מקרבים או מרחיקים שתי אצבעות על המסך.", ""],
+    ["זום (הגדלה)", "להתקרב או להתרחק במפה. בטלפון: מקרבים או מרחיקים שתי אצבעות על המסך. במחשב: גלגלת העכבר או הכפתורים + ו-.", ""],
     ["\"צל\" של מכ״ם", "מקומות שהמכ״ם לא רואה טוב, למשל מאחורי הרים או רחוק מאוד ממנו. לפעמים יורד שם גשם שלא מופיע במפה.", ""],
     ["שיטפון", "כשיורד המון גשם בבת אחת, המים זורמים מהר בנחלים ובוואדיות. בנגב זה יכול לקרות גם כשאצלנו לא יורד גשם בכלל.", "בזמן שיטפון לא נכנסים לנחלים ולוואדיות!"],
     ["תחזית לשבוע", "ניחוש של מזג האוויר לשבעה ימים קדימה. כל שורה היא יום אחד.", "ככל שהיום רחוק יותר, התחזית פחות בטוחה. מחר היא כמעט תמיד נכונה, בעוד שבוע היא רק בערך."],
     ["הכי קר והכי חם", "בכל יום יש שני מספרים: הקטן הוא הכי קר (בדרך כלל בלילה או מוקדם בבוקר), והגדול הוא הכי חם (בדרך כלל בצהריים).", "הפס הצבעוני בין המספרים מראה אם היום חם או קר לעומת שאר השבוע: כחול זה קר, כתום זה חם."],
-    ["אפליקציה", "תוכנה בטלפון. את המכ״ם הזה אפשר לשים במסך הבית ולפתוח בלחיצה אחת, כמו כל אפליקציה.", "כדי שהנתונים יתעדכנו צריך אינטרנט."]
+    ["אפליקציה", "תוכנה בטלפון או במחשב. את המכ״ם הזה פותחים בלחיצה אחת: בטלפון ממסך הבית, ובמחשב מהאייקון בשולחן העבודה.", "כדי שהנתונים יתעדכנו צריך אינטרנט."]
   ];
   (function buildDict() {
     const box = $("dict");
@@ -1151,7 +1152,13 @@ button:focus-visible, input[type=range]:focus-visible, summary:focus-visible, .t
   openView(location.hash.slice(1) || store.get("radar-tab") || "now");
 
   /* ---------- Install as an app ---------- */
-  const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  // The Windows program opens this page with ?app=<version>: no "install" tip there, and show the version.
+  const desktopVersion = new URLSearchParams(location.search).get("app");
+  if (desktopVersion) {
+    $("appVersion").textContent = "גרסה " + desktopVersion + " של התוכנה למחשב. כשיש גרסה חדשה, התוכנה מתעדכנת לבד.";
+    $("appVersion").hidden = false;
+  }
+  const standalone = !!desktopVersion || window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   let installEvent = null;
   if (!standalone && store.get("radar-tip-closed") !== "1") $("installTip").hidden = false;
   $("tipClose").addEventListener("click", () => {

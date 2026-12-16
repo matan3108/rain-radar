@@ -1,0 +1,57 @@
+{
+  "name": "rain-radar",
+  "productName": "Rain Radar",
+  "version": "1.0.0",
+  "description": "מכ״ם גשם חי ללהבים, באר שבע, נבטים והרצליה, עם הסברים לילדים",
+  "author": "matan3108",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "desktop/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never",
+    "release": "electron-builder --win --publish always"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.matan3108.rainradar",
+    "productName": "Rain Radar",
+    "files": [
+      "index.html",
+      "icons/**",
+      "desktop/**",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "build/icon.png",
+      "artifactName": "rain-radar-setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "מכ״ם הגשם שלנו",
+      "deleteAppDataOnUninstall": false
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "matan3108",
+        "repo": "rain-radar",
+        "releaseType": "release"
+      }
+    ]
+  }
+}
