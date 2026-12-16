@@ -1,6 +1,7 @@
 # Builds the Windows installer and publishes it as a GitHub Release.
 # The installed program checks these releases and updates itself.
-# To release: raise "version" in package.json, commit, then push a tag with the same number (v1.0.1).
+# To release: raise "version" in package.json, commit and push to main, then press
+# Actions -> Desktop app release -> Run workflow (or push a tag with the same number, v1.0.1).
 name: Desktop app release
 
 on:
@@ -27,7 +28,26 @@ jobs:
           v=$(node -p "require('./package.json').version")
           test "v$v" = "${GITHUB_REF_NAME}" || { echo "Tag ${GITHUB_REF_NAME} does not match package.json version $v"; exit 1; }
       - run: npm ci
-      - name: Build and publish the installer
-        run: npx electron-builder --win --publish always
+      # Build only. electron-builder's own upload creates the release twice in parallel
+      # (once per file) and the second attempt fails with 422, leaving the release
+      # without the installer. Uploading in one step below avoids that race.
+      - name: Build the installer
+        run: npx electron-builder --win --publish never
+      - name: Publish the release
+        shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          v=$(node -p "require('./package.json').version")
+          tag="v$v"
+          files=("dist/rain-radar-setup-$v.exe" "dist/rain-radar-setup-$v.exe.blockmap" "dist/latest.yml")
+          for f in "${files[@]}"; do test -f "$f" || { echo "Missing build output: $f"; ls dist; exit 1; }; done
+          if gh release view "$tag" >/dev/null 2>&1; then
+            # Never put new code into an old version's release: installed copies would not see it as an update.
+            tag_sha=$(gh api "repos/$GH_REPO/commits/$tag" --jq .sha)
+            test "$tag_sha" = "$GITHUB_SHA" || { echo "Release $tag already exists for another commit. Raise version in package.json."; exit 1; }
+          else
+            gh release create "$tag" --target "$GITHUB_SHA" --title "$v" --notes "Rain Radar $v"
+          fi
+          gh release upload "$tag" "${files[@]}" --clobber

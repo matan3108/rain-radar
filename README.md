@@ -44,9 +44,9 @@
 
 1. משנים את הקוד (בדרך כלל `index.html`) ומעלים את המספר `version` ב-`package.json`, למשל מ-`1.0.0` ל-`1.0.1`.
 2. שומרים (commit) ודוחפים ל-`main`.
-3. מפעילים את הבנייה באחת משתי דרכים:
-   - דוחפים תגית עם אותו מספר: `git tag v1.0.1 && git push origin v1.0.1`.
-   - או באתר GitHub: **Actions** ← **Desktop app release** ← **Run workflow** ← **Run workflow**.
+3. מפעילים את הבנייה באתר GitHub: **Actions** ← **Desktop app release** ← **Run workflow** ← **Run workflow**.
+   (אפשר גם לדחוף תגית עם אותו מספר, למשל `v1.0.1`.)
+   אם שוכחים להעלות את המספר, הבנייה נעצרת עם הודעה, כדי לא לדרוס גרסה קיימת.
 4. GitHub Actions (`.github/workflows/desktop-release.yml`) בונה את קובץ ההתקנה ומפרסם אותו ב-Releases. המחשבים שהתוכנה מותקנת בהם מתעדכנים לבד.
 
 האתר לטלפון (GitHub Pages) מתעדכן מיד כשדוחפים ל-`main`, בלי תגית.
