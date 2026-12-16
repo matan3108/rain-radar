@@ -1,6 +1,6 @@
 // Service worker: keeps the app itself on the phone so it opens fast and even without internet.
 // Weather and radar data are never cached here: they always come fresh from the network.
-const CACHE = "rain-radar-v1";
+const CACHE = "rain-radar-v2";
 const APP_FILES = [
   "./",
   "./index.html",

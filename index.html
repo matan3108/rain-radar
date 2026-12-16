@@ -31,6 +31,8 @@
   --bad: #d23c2f;
   --chip: #dcebf5;
   --fc: #7a4fd0;
+  --cold: #5bb8ea;
+  --warm: #f2a516;
   --nav-h: 64px;
   --font-display: "Secular One", "Rubik", "Arial Hebrew", Arial, sans-serif;
   --font-body: "Rubik", "Arial Hebrew", Arial, sans-serif;
@@ -49,6 +51,8 @@
     --bad: #ff6b5e;
     --chip: #1d3446;
     --fc: #a98bf0;
+    --cold: #4aa3e0;
+    --warm: #f5b941;
     color-scheme: dark;
   }
 }
@@ -221,6 +225,34 @@ button:focus-visible, input[type=range]:focus-visible, summary:focus-visible, .t
 .dict .def p { margin: 0 0 6px; }
 .dict .eg { color: var(--ink-soft); font-size: 15px; }
 .credits { color: var(--ink-soft); font-size: 13px; }
+
+/* Week screen */
+.town .to-week { justify-self: start; }
+.place-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font: inherit; font-weight: 700; font-size: 15px;
+  border: 2px solid var(--line); background: var(--panel); color: var(--ink);
+  border-radius: 999px; padding: 6px 14px; cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--rain); border-color: var(--rain); color: #fff; }
+.chip:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.week { background: var(--panel); border: 2px solid var(--line); border-radius: 20px; padding: 2px 14px; }
+.day { display: grid; grid-template-columns: 62px 40px minmax(0, 1fr); gap: 4px 10px; align-items: center; padding-block: 12px; }
+.day + .day { border-top: 1px solid var(--line); }
+.day-name { font-weight: 700; line-height: 1.2; }
+.day-date { font-size: 13px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.day-icon { font-size: 34px; line-height: 1; text-align: center; }
+.day-main { display: grid; gap: 6px; min-width: 0; }
+.day-text { font-size: 15px; font-weight: 500; line-height: 1.35; }
+.temps { display: grid; grid-template-columns: 3.2ch minmax(0, 1fr) 3.2ch; gap: 8px; align-items: center; font-size: 14px; font-variant-numeric: tabular-nums; }
+.temps .lo { color: var(--ink-soft); }
+.temps .hi { font-weight: 700; text-align: left; }
+.track { position: relative; height: 8px; border-radius: 4px; background: var(--chip); }
+.track span { position: absolute; top: 0; bottom: 0; border-radius: 4px; background: linear-gradient(to left, var(--cold), var(--warm)); min-width: 8px; }
+.day-facts { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 13px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.day-facts b { color: var(--ink); font-weight: 700; }
+.day.wet .day-facts .rainp b { color: var(--rain); }
+.week-updated { color: var(--ink-soft); font-size: 13px; margin: 0; }
 .credits a { color: inherit; }
 
 /* Bottom tab bar */
@@ -231,7 +263,7 @@ button:focus-visible, input[type=range]:focus-visible, summary:focus-visible, .t
   border-top: 1px solid var(--line);
   padding-bottom: env(safe-area-inset-bottom, 0px);
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 .tabbar a {
   height: var(--nav-h);
@@ -364,7 +396,19 @@ button:focus-visible, input[type=range]:focus-visible, summary:focus-visible, .t
     </div>
   </section>
 
-  <!-- Screen 3: dictionary for kids -->
+  <!-- Screen 3: 7-day forecast -->
+  <section class="view" id="view-week" aria-labelledby="weekTitle" hidden>
+    <h2 id="weekTitle">תחזית לשבוע</h2>
+    <p class="lead">7 ימים קדימה. בוחרים מקום, והתחזית מתעדכנת לבד.</p>
+    <div class="place-chips" id="weekPlaces" role="group" aria-label="בחירת מקום"></div>
+    <div class="notice" id="weekSummary" hidden></div>
+    <div class="week" id="weekList">
+      <div class="day"><div><div class="day-name">טוען…</div></div></div>
+    </div>
+    <p class="week-updated" id="weekUpdated"></p>
+  </section>
+
+  <!-- Screen 4: dictionary for kids -->
   <section class="view" id="view-dict" aria-labelledby="dictTitle" hidden>
     <h2 id="dictTitle">מילון מילים</h2>
     <p class="lead">לא הבנתם מילה? לחצו עליה ותקבלו הסבר.</p>
@@ -386,6 +430,10 @@ button:focus-visible, input[type=range]:focus-visible, summary:focus-visible, .t
   <a href="#map" data-view="map">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
     מכ״ם
+  </a>
+  <a href="#week" data-view="week">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7.5 14h2M11 14h2M14.5 14h2M7.5 17.5h2M11 17.5h2"/></svg>
+    שבוע
   </a>
   <a href="#dict" data-view="dict">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7M8 11h5"/></svg>
@@ -448,6 +496,8 @@ button:focus-visible, input[type=range]:focus-visible, summary:focus-visible, .t
     ["זום (הגדלה)", "להתקרב או להתרחק במפה: מקרבים או מרחיקים שתי אצבעות על המסך.", ""],
     ["\"צל\" של מכ״ם", "מקומות שהמכ״ם לא רואה טוב, למשל מאחורי הרים או רחוק מאוד ממנו. לפעמים יורד שם גשם שלא מופיע במפה.", ""],
     ["שיטפון", "כשיורד המון גשם בבת אחת, המים זורמים מהר בנחלים ובוואדיות. בנגב זה יכול לקרות גם כשאצלנו לא יורד גשם בכלל.", "בזמן שיטפון לא נכנסים לנחלים ולוואדיות!"],
+    ["תחזית לשבוע", "ניחוש של מזג האוויר לשבעה ימים קדימה. כל שורה היא יום אחד.", "ככל שהיום רחוק יותר, התחזית פחות בטוחה. מחר היא כמעט תמיד נכונה, בעוד שבוע היא רק בערך."],
+    ["הכי קר והכי חם", "בכל יום יש שני מספרים: הקטן הוא הכי קר (בדרך כלל בלילה או מוקדם בבוקר), והגדול הוא הכי חם (בדרך כלל בצהריים).", "הפס הצבעוני בין המספרים מראה אם היום חם או קר לעומת שאר השבוע: כחול זה קר, כתום זה חם."],
     ["אפליקציה", "תוכנה בטלפון. את המכ״ם הזה אפשר לשים במסך הבית ולפתוח בלחיצה אחת, כמו כל אפליקציה.", "כדי שהנתונים יתעדכנו צריך אינטרנט."]
   ];
   (function buildDict() {
@@ -629,7 +679,17 @@ button:focus-visible, input[type=range]:focus-visible, summary:focus-visible, .t
       bars.appendChild(col);
     });
 
-    card.append(head, ans, facts, ht, bars);
+    const toWeek = document.createElement("button");
+    toWeek.type = "button";
+    toWeek.className = "ctl ghost to-week";
+    toWeek.textContent = "תחזית לשבוע ב" + place.name + " ←";
+    toWeek.addEventListener("click", () => {
+      setWeekPlace(place.id);
+      openView("week");
+      history.replaceState(null, "", "#week");
+    });
+
+    card.append(head, ans, facts, ht, bars, toWeek);
     return card;
   }
 
@@ -639,7 +699,8 @@ button:focus-visible, input[type=range]:focus-visible, summary:focus-visible, .t
       "&longitude=" + PLACES.map((p) => p.lon).join(",") +
       "&current=temperature_2m,precipitation,weather_code,cloud_cover,wind_speed_10m,is_day" +
       "&hourly=precipitation_probability,precipitation,weather_code,temperature_2m,is_day" +
-      "&past_hours=3&forecast_hours=12&timeformat=unixtime&timezone=" + encodeURIComponent(TZ);
+      "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max" +
+      "&past_hours=3&forecast_hours=12&forecast_days=7&timeformat=unixtime&timezone=" + encodeURIComponent(TZ);
     try {
       const r = await fetch(url, { cache: "no-store" });
       if (!r.ok) throw new Error("HTTP " + r.status);
@@ -648,6 +709,7 @@ button:focus-visible, input[type=range]:focus-visible, summary:focus-visible, .t
       wx = j;
       $("towns").replaceChildren(...PLACES.map((p, i) => renderTown(p, j[i])));
       status.weather = true;
+      weekUpdatedAt = new Date();
     } catch (e) {
       status.weather = false;
       const box = $("towns");
@@ -659,8 +721,173 @@ button:focus-visible, input[type=range]:focus-visible, summary:focus-visible, .t
       }
     }
     setLive();
+    renderWeek();
     rebuildTimeline();
   }
+
+  /* ---------- Week (7-day forecast for one chosen place) ---------- */
+  const weekdayFmt = new Intl.DateTimeFormat("he-IL", { weekday: "long", timeZone: TZ });
+  const dateFmt = new Intl.DateTimeFormat("he-IL", { day: "numeric", month: "numeric", timeZone: TZ });
+  let weekPlace = PLACES.some((p) => p.id === store.get("radar-week-place")) ? store.get("radar-week-place") : PLACES[0].id;
+  let weekUpdatedAt = null;
+
+  function dayIcon(code, prob, mm) {
+    if (code >= 95) return "⛈️";
+    if (code >= 71 && code <= 77) return "❄️";
+    if (prob >= 60 || mm >= 2 || (code >= 61 && code <= 67) || (code >= 80 && code <= 82)) return "🌧️";
+    if (prob >= 30 || mm >= 0.3 || (code >= 51 && code <= 57)) return "🌦️";
+    if (code === 45 || code === 48) return "🌫️";
+    if (code === 3) return "☁️";
+    if (code >= 1) return "⛅";
+    return "☀️";
+  }
+
+  function dayText(code, prob, mm, hi, lo) {
+    let t;
+    if (code >= 95) t = "סופות רעמים. נשארים קרוב לבית ולא נכנסים לנחלים.";
+    else if (code >= 71 && code <= 77) t = "אולי שלג! מתלבשים חם.";
+    else if (prob >= 60 || mm >= 2) t = "יום גשום. מטרייה ומגפיים!";
+    else if (prob >= 30 || mm >= 0.5) t = "אולי ירד גשם. כדאי לקחת מעיל.";
+    else if (code === 45 || code === 48) t = "ערפל בבוקר, אחר כך יבש.";
+    else if (code === 3) t = "מעונן ויבש.";
+    else if (code >= 1) t = "קצת עננים, בלי גשם.";
+    else t = "שמש ויבש. יום טוב לשחק בחוץ!";
+    if (hi >= 30) t += " חם! שותים הרבה מים.";
+    else if (hi <= 13) t += " קר! מעיל חם.";
+    else if (lo <= 6) t += " הלילה יהיה קר מאוד.";
+    return t;
+  }
+
+  // Full form ("יום שישי") for sentences, short form ("שישי") for the narrow day column
+  function dayName(t, i, short) {
+    if (i === 0) return "היום";
+    if (i === 1) return "מחר";
+    const name = weekdayFmt.format(new Date((t + 12 * 3600) * 1000));
+    return short ? name.replace(/^יום\s+/, "") : name;
+  }
+
+  function renderWeekChips() {
+    const box = $("weekPlaces");
+    box.replaceChildren(...PLACES.map((p) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.textContent = p.name;
+      b.setAttribute("aria-pressed", String(p.id === weekPlace));
+      b.addEventListener("click", () => setWeekPlace(p.id));
+      return b;
+    }));
+  }
+
+  function setWeekPlace(id) {
+    weekPlace = id;
+    store.set("radar-week-place", id);
+    renderWeekChips();
+    renderWeek();
+  }
+
+  function renderWeek() {
+    const pi = PLACES.findIndex((p) => p.id === weekPlace);
+    const place = PLACES[pi];
+    const d = wx && wx[pi] && wx[pi].daily;
+    const list = $("weekList");
+    const summary = $("weekSummary");
+    if (!d || !d.time || !d.time.length) {
+      if (wx) {
+        const n = document.createElement("div");
+        n.className = "notice err";
+        n.textContent = "התחזית לשבוע לא הגיעה. ננסה שוב לבד בעוד כמה דקות.";
+        list.replaceChildren(n);
+      }
+      summary.hidden = true;
+      return;
+    }
+    const days = d.time.map((t, i) => ({
+      t, i,
+      code: d.weather_code[i],
+      hi: Math.round(d.temperature_2m_max[i]),
+      lo: Math.round(d.temperature_2m_min[i]),
+      mm: d.precipitation_sum[i] || 0,
+      prob: d.precipitation_probability_max[i] == null ? 0 : d.precipitation_probability_max[i],
+      wind: Math.round(d.wind_speed_10m_max[i] || 0)
+    }));
+    const wMin = Math.min(...days.map((x) => x.lo));
+    const wMax = Math.max(...days.map((x) => x.hi));
+    const span = Math.max(1, wMax - wMin);
+
+    list.replaceChildren(...days.map((x) => {
+      const wet = x.prob >= 50 || x.mm >= 1;
+      const row = document.createElement("div");
+      row.className = "day" + (wet ? " wet" : "");
+
+      const nameBox = document.createElement("div");
+      const nm = document.createElement("div");
+      nm.className = "day-name";
+      nm.textContent = dayName(x.t, x.i, true);
+      const dt = document.createElement("div");
+      dt.className = "day-date";
+      dt.textContent = dateFmt.format(new Date((x.t + 12 * 3600) * 1000));
+      nameBox.append(nm, dt);
+
+      const ic = document.createElement("div");
+      ic.className = "day-icon";
+      ic.setAttribute("aria-hidden", "true");
+      ic.textContent = dayIcon(x.code, x.prob, x.mm);
+
+      const main = document.createElement("div");
+      main.className = "day-main";
+      const txt = document.createElement("div");
+      txt.className = "day-text";
+      txt.textContent = dayText(x.code, x.prob, x.mm, x.hi, x.lo);
+
+      const temps = document.createElement("div");
+      temps.className = "temps";
+      temps.setAttribute("aria-label", "הכי קר " + x.lo + " מעלות, הכי חם " + x.hi + " מעלות");
+      const lo = document.createElement("span");
+      lo.className = "lo";
+      lo.textContent = x.lo + "°";
+      const track = document.createElement("div");
+      track.className = "track";
+      const fill = document.createElement("span");
+      fill.style.right = ((x.lo - wMin) / span * 100) + "%";
+      fill.style.width = ((x.hi - x.lo) / span * 100) + "%";
+      track.appendChild(fill);
+      const hi = document.createElement("span");
+      hi.className = "hi";
+      hi.textContent = x.hi + "°";
+      temps.append(lo, track, hi);
+
+      const facts = document.createElement("div");
+      facts.className = "day-facts";
+      const addFact = (cls, label, value) => {
+        const f = document.createElement("span");
+        f.className = cls;
+        const b = document.createElement("b");
+        b.textContent = value;
+        f.append(label + ": ", b);
+        facts.appendChild(f);
+      };
+      addFact("rainp", "סיכוי לגשם", x.prob + "%");
+      if (x.mm >= 0.1) addFact("rainmm", "כמות", x.mm.toFixed(1) + " מ״מ");
+      addFact("wind", "רוח", "עד " + x.wind + " קמ״ש");
+
+      main.append(txt, temps, facts);
+      row.append(nameBox, ic, main);
+      return row;
+    }));
+
+    const wetDays = days.filter((x) => x.prob >= 50 || x.mm >= 1).length;
+    const hottest = days.reduce((a, b) => (b.hi > a.hi ? b : a));
+    const coldest = days.reduce((a, b) => (b.lo < a.lo ? b : a));
+    const rainTxt = wetDays === 0 ? "לא צפוי גשם השבוע" : wetDays === 1 ? "צפוי יום אחד עם גשם" : "צפויים " + wetDays + " ימים עם גשם";
+    summary.textContent = "השבוע ב" + place.name + ": " + rainTxt + ". הכי חם " + (hottest.i < 2 ? dayName(hottest.t, hottest.i) : "ב" + dayName(hottest.t, hottest.i)) +
+      " (" + hottest.hi + "°), והלילה הכי קר יגיע ל-" + coldest.lo + "°.";
+    summary.hidden = false;
+    $("weekUpdated").textContent = weekUpdatedAt
+      ? "התחזית עודכנה ב-" + hhmm.format(weekUpdatedAt) + " ומתעדכנת לבד כל 5 דקות. ימים רחוקים פחות בטוחים."
+      : "";
+  }
+  renderWeekChips();
 
   /* ---------- Map (built the first time the מכ״ם tab opens, so it gets its real size) ---------- */
   const darkMap = window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -894,7 +1121,7 @@ button:focus-visible, input[type=range]:focus-visible, summary:focus-visible, .t
   setInterval(() => { if (!playing && timeline.length) show(idx); }, 60 * 1000);
 
   /* ---------- Tabs ---------- */
-  const VIEWS = ["now", "map", "dict"];
+  const VIEWS = ["now", "map", "week", "dict"];
   let current = null;
   function openView(name) {
     if (!VIEWS.includes(name)) name = "now";
