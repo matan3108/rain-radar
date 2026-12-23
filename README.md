@@ -62,6 +62,9 @@
 | `desktop/main.js` | התוכנה למחשב: פותחת את `index.html` בחלון משלה ומתעדכנת לבד |
 | `package.json` | גרסה, ספריות והגדרות בניית קובץ ההתקנה |
 | `build/icon.png` | האייקון של קובץ ההתקנה והתוכנה |
+| `tests/verify.mjs` | בדיקה אוטומטית של כל המסכים בדפדפן אמיתי: `npm ci --ignore-scripts` ואז `npm run verify` |
+| `docs/` | עקרונות המוצר, העיצוב והאבטחה |
+| `.github/workflows/check.yml` | מריץ את הבדיקה על כל שינוי |
 | `.github/workflows/desktop-release.yml` | בונה ומפרסם את קובץ ההתקנה לכל תגית `v…` |
 
 כשמשנים את `index.html` כדאי להעלות גם את המספר ב-`CACHE` שבתוך `sw.js` (למשל `rain-radar-v2`), כדי שהטלפונים יקבלו את הגרסה החדשה.
