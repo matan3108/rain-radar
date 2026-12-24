@@ -157,7 +157,7 @@ h2 { font-family: var(--font-display); font-weight: 400; font-size: 24px; margin
 .bar-box { display: flex; align-items: flex-end; justify-content: center; }
 .bar { width: 100%; max-width: 20px; border-radius: 6px 6px 2px 2px; background: var(--rain); min-height: 3px; }
 .hour .pct { font-size: 10px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-.hour .hh { font-size: 11px; font-variant-numeric: tabular-nums; }
+.hour .hh { height: 1.5em; line-height: 1.5; font-size: 11px; font-variant-numeric: tabular-nums; }
 
 .notice { border-radius: 14px; padding: 12px 14px; background: var(--chip); font-size: 15px; }
 .notice.err { border: 2px solid var(--bad); }
@@ -167,7 +167,7 @@ h2 { font-family: var(--font-display); font-weight: 400; font-size: 24px; margin
 
 /* Map screen */
 .map-card { background: var(--panel); border: 2px solid var(--line); border-radius: 20px; padding: 12px; display: grid; gap: 12px; min-width: 0; }
-.map-wrap { position: relative; }
+.map-wrap { position: relative; isolation: isolate; } /* keeps the map buttons under the top bar */
 #map {
   height: clamp(300px, calc(100dvh - 330px), 640px);
   border-radius: 14px;
